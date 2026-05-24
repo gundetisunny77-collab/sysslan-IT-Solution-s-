@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sysslan Shop - Experience immersive 3D shopping with interactive product visualization. Explore electronics, clothing, and accessories in a virtual store.">
+    <meta property="og:title" content="Sysslan Shop | Virtual 3D Store">
+    <meta property="og:description" content="Experience immersive 3D shopping with interactive product visualization.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sysslan.com">
+    <title>Sysslan Shop | Virtual 3D Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="main-header">
+        <div class="header-container">
+            <a class="logo" href="#">
+                <span class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2L26 14L14 26L2 14L14 2Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <path d="M14 7L21 14L14 21L7 14L14 7Z" fill="currentColor" opacity="0.3"/>
+                    </svg>
+                </span>
+                <span class="logo-text">Sysslan</span>
+            </a>
+
+            <nav class="nav-menu" id="nav-menu">
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#products">Shop</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button id="cart-btn" class="cart-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2L3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C19.5304 22 20.0391 21.7893 20.4142 21.4142C20.7893 21.0391 21 20.5304 21 20V6L18 2H6Z"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10C16 11.0609 15.5786 12.0783 14.8284 12.8284C14.0783 13.5786 13.0609 14 12 14C10.9391 14 9.92172 13.5786 9.17157 12.8284C8.42143 12.0783 8 11.0609 8 10"/>
+                    </svg>
+                    <span id="cart-count" class="cart-count">0</span>
+                </button>
+                <button id="hamburger" class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CART DRAWER -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-drawer-header">
+            <h3>Your Cart</h3>
+            <button id="close-cart" class="close-cart">&times;</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button id="checkout-btn" class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- OVERLAY -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>
+                Experience Shopping<br>
+                in <span class="gradient-text">3D Reality</span>
+            </h1>
+            <p class="hero-subtitle">Explore our curated collection with immersive 3D product views. Rotate, zoom, and interact with every item before you buy.</p>
+            <a class="hero-cta" href="#products">
+                Explore Collection
+                <span class="cta-arrow">→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section id="products" class="products-section">
+        <h2 class="section-title"><span class="title-accent">Featured</span> Collection</h2>
+
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="electronics">Electronics</button>
+            <button class="filter-tab" data-filter="clothing">Clothing</button>
+            <button class="filter-tab" data-filter="accessories">Accessories</button>
+        </div>
+
+        <div id="product-grid" class="product-grid">
+
+            <!-- Product 1: Smartphone X -->
+            <article class="product-card reveal" data-category="electronics" data-name="Smartphone X" data-price="599.99">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80" alt="Smartphone X">
+
+                </div>
+                <div class="card-body">
+                    <span class="card-category">Electronics</span>
+                    <h3 class="card-name">Smartphone X</h3>
+                    <p class="card-desc">Flagship 5G smartphone with 108MP camera, AMOLED display, and all-day battery.</p>
+                    <div class="card-footer">
+                        <span class="card-price">$599.99</span>
+                        <button class="btn-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 2: Classic T-Shirt -->
+            <article class="product-card reveal" data-category="clothing" data-name="Classic T-Shirt" data-price="29.99">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" alt="Classic T-Shirt">
+
+                </div>
+                <div class="card-body">
+                    <span class="card-category">Clothing</span>
+                    <h3 class="card-name">Classic T-Shirt</h3>
+                    <p class="card-desc">Premium 100% organic cotton tee with a relaxed modern fit.</p>
+                    <div class="card-footer">
+                        <span class="card-price">$29.99</span>
+                        <button class="btn-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 3: Leather Wallet -->
+            <article class="product-card reveal" data-category="accessories" data-name="Leather Wallet" data-price="59.00">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=80" alt="Leather Wallet">
+
+                </div>
+                <div class="card-body">
+                    <span class="card-category">Accessories</span>
+                    <h3 class="card-name">Leather Wallet</h3>
+                    <p class="card-desc">Hand-stitched genuine leather bifold with RFID protection.</p>
+                    <div class="card-footer">
+                        <span class="card-price">$59.00</span>
+                        <button class="btn-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 4: Wireless Headphones -->
+            <article class="product-card reveal" data-category="electronics" data-name="Wireless Headphones" data-price="179.99">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Wireless Headphones">
+
+                </div>
+                <div class="card-body">
+                    <span class="card-category">Electronics</span>
+                    <h3 class="card-name">Wireless Headphones</h3>
+                    <p class="card-desc">Studio-grade ANC headphones with 40hr battery and spatial audio.</p>
+                    <div class="card-footer">
+                        <span class="card-price">$179.99</span>
+                        <button class="btn-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 5: Denim Jacket -->
+            <article class="product-card reveal" data-category="clothing" data-name="Denim Jacket" data-price="89.99">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80" alt="Denim Jacket">
+
+                </div>
+                <div class="card-body">
+                    <span class="card-category">Clothing</span>
+                    <h3 class="card-name">Denim Jacket</h3>
+                    <p class="card-desc">Vintage-wash stretch denim jacket with modern tailored silhouette.</p>
+                    <div class="card-footer">
+                        <span class="card-price">$89.99</span>
+                        <button class="btn-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 6: Smart Watch -->
+            <article class="product-card reveal" data-category="accessories" data-name="Smart Watch" data-price="249.99">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="Smart Watch">
+
+                </div>
+                <div class="card-body">
+                    <span class="card-category">Accessories</span>
+                    <h3 class="card-name">Smart Watch</h3>
+                    <p class="card-desc">Health-tracking smartwatch with always-on OLED and 7-day battery.</p>
+                    <div class="card-footer">
+                        <span class="card-price">$249.99</span>
+                        <button class="btn-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact-section">
+        <div class="contact-wrapper reveal">
+            <div class="contact-info">
+                <h2 class="section-title"><span class="title-accent">Get</span> In Touch</h2>
+                <p>Have a question or want a custom order? Reach out and we'll get back to you within 24 hours.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <span>hello@sysslan.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <span>+1 (555) 123-4567</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>Stockholm, Sweden</span>
+                    </div>
+                </div>
+            </div>
+            <form id="contact-form" class="contact-form">
+                <div class="form-group">
+                    <input id="name" name="name" type="text" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input id="email" name="email" type="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+                </div>
+                <button class="submit-btn" type="submit">Send Message →</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast"></div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="logo-text">Sysslan</span>
+                <p>Premium virtual shopping experience with 3D product visualization.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#products">Shop</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Sysslan IT Solutions. Crafted with ✨</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
